@@ -2,39 +2,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STICKMAN WARRIORS 3D</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #050510;
-      color: white;
-      font-family: Arial, sans-serif;
-      overflow: hidden;
-    }
-    #game {
-      width: 100vw;
-      height: 100vh;
-      display: block;
-    }
-    #title {
-      position: absolute;
-      top: 18px;
-      width: 100%;
-      text-align: center;
-      color: #00d9ff;
-      font-size: 22px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      pointer-events: none;
-    }
-  </style>
-</head>
-<body>
-  <div id="title">STICKMAN WARRIORS 3D</div>
-  <div id="game"></div>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STICKMAN WARRIORS 3D</title>
 
-  <script type="module" src="./game.js"></script>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050510;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+#game {
+  width: 100vw;
+  height: 100vh;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background:
+    radial-gradient(circle at center, #102c50, #050510 65%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.logo {
+  color: #00d9ff;
+  font-size: clamp(25px, 7vw, 42px);
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px #008cff;
+}
+
+.subtitle {
+  color: #a8dfff;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.loader {
+  width: min(280px, 85vw);
+  height: 8px;
+  border: 1px solid #00bfff;
+  margin-top: 45px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 15px #008cff;
+}
+
+#progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0077ff, #00ffff);
+  transition: width .15s;
+  box-shadow: 0 0 15px #00d9ff;
+}
+
+#percent {
+  margin-top: 14px;
+  color: #00d9ff;
+  font-size: 14px;
+}
+
+#status {
+  color: #829bbd;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+#start {
+  display: none;
+  margin-top: 35px;
+  padding: 15px 45px;
+  border: 1px solid #00d9ff;
+  border-radius: 8px;
+  background: #006baf;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  box-shadow: 0 0 20px #0077ff;
+}
+
+#start:active {
+  transform: scale(.95);
+}
+
+#loading.done .loader,
+#loading.done #percent,
+#loading.done #status {
+  display: none;
+}
+
+#loading.done #start {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game"></div>
+
+<div id="loading">
+  <div class="logo">STICKMAN<br>WARRIORS 3D</div>
+  <div class="subtitle">THE ULTIMATE ARENA</div>
+
+  <div class="loader">
+    <div id="progress"></div>
+  </div>
+
+  <div id="percent">0%</div>
+  <div id="status">INITIALIZING GAME...</div>
+
+  <button id="start">TAP TO START</button>
+</div>
+
+<script type="module" src="./game.js"></script>
+
 </body>
 </html>
