@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STICKMAN WARRIORS 3D</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #050510;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+    #game {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+    #title {
+      position: absolute;
+      top: 18px;
+      width: 100%;
+      text-align: center;
+      color: #00d9ff;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="title">STICKMAN WARRIORS 3D</div>
+  <div id="game"></div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
